@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillUp Academy | أكاديمية مهاراتك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+<nav>
+    <div class="logo">SKILLUP</div>
+    
+    <!-- هذه الأيقونة هي الإضافة الجديدة، تظهر فقط في الموبايل -->
+    <div class="menu-icon" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#courses">الدورات</a></li>
+         <li><a href="#faq">الأسئلة الشائعة</a></li>
+        <li><a href="#testimonials">آراء طلابنا</a></li>
+        <li><a href="#newsletter">اشترك الآن</a></li>
+    </ul>
+</nav>
+   
+<header class="hero" id="hero">
+    <div class="hero-glass-card">
+        <h1>تعلم مهارات <span class="highlight">التكنولوجيا</span> للسوق الحالية</h1>
+        <p>انضم إلى دوراتنا في تحليل البيانات، تطوير الويب، والمزيد لتكون دائماً في المقدمة في عالم التقنية.</p>
+        <div class="hero-btns">
+            <a href="#courses" class="btn btn-primary">تعرف على الدورات</a>
+            <a href="#" class="btn btn-outline">قابل طلابنا</a>
+        </div>
+    </div>
+</header>
+
+
+    <section id="features">
+        <h2 class="section-title">مميزات الأكاديمية</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-laptop-code fa-2x icon-blue"></i>
+                <h3>مشاريع حقيقية</h3>
+                <p>تطبيق عملي على مشاريع تحاكي بيئة العمل الفعلية.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-tie fa-2x icon-blue"></i>
+                <h3>خبراء معتمدون</h3>
+                <p>مدربون ذوو خبرة واسعة في كبرى الشركات التقنية.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-headset fa-2x icon-blue"></i>
+                <h3>دعم مستمر</h3>
+                <p>مجتمع تعليمي متفاعل لدعمك في كل خطوة.</p>
+            </div>
+        </div>
+    </section>
+
+<section id="courses">
+    <h2 class="section-title">الدورات الأكثر طلباً</h2>
+    <div class="grid">
+        <div class="card course-card">
+            <div class="course-image">
+                <img src="https://blog2.novaeg.net/wp-content/uploads/2024/06/Top-Digital-Marketing-Agency-Parramatta.jpg" alt="Web Development">
+            </div>
+            <div class="course-body">
+                <h3>التسويق الاكترونى</h3>
+                <p>اكتسب مهارات التسويق الإلكتروني وابدأ رحلتك في عالم الأعمال الرقمية</p>
+                <div class="course-footer">
+                    <span class="price">$49</span>
+                    <button class="btn btn-primary btn-sm">سجل الآن</button>
+                </div>
+            </div>
+        </div>
+                <div class="card course-card">
+            <div class="course-image">
+                <img src="https://media2.dev.to/dynamic/image/width=1080,height=1080,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fi%2Fl1vnp119tymb47sft59w.jpg" alt="Web Development">
+            </div>
+            <div class="course-body">
+                <h3>تطوير الويب الشامل</h3>
+                <p>تعلم بناء المواقع من الصفر وحتى الاحتراف باستخدام React.</p>
+                <div class="course-footer">
+                    <span class="price">$49</span>
+                    <button class="btn btn-primary btn-sm">سجل الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card course-card">
+            <div class="course-image">
+                <img src="https://khamsat.hsoubcdn.com/images/services/3499261/f647927ddb212b3e0029a60f7144f6aa.jpg?s=small">
+            </div>
+            <div class="course-body">
+                <h3>تحليل البيانات والذكاء الاصطناعي</h3>
+                <p>إتقان لغة Python وتحليل البيانات الضخمة وبناء النماذج الذكية.</p>
+                <div class="course-footer">
+                    <span class="price">$59</span>
+                    <button class="btn btn-primary btn-sm">سجل الآن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <section id="faq">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">هل أحصل على شهادة بعد الانتهاء؟ <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">نعم، ستحصل على شهادة إتمام معتمدة من الأكاديمية لكل دورة تنهيها.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">هل يمكنني الوصول للمحتوى مدى الحياة؟ <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">بالتأكيد، بمجرد اشتراكك في أي دورة، يظل المحتوى متاحاً لك للأبد.</div>
+            </div>
+        </div>
+    </section>
+
+<section id="testimonials">
+    <h2 class="section-title">آراء طلابنا</h2>
+    
+    <div class="testimonial-display">
+        <div class="testimonial-glass-box" id="testimonialBox">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <p id="testimonialText">اختر أحد طلابنا لقراءة تجربته مع الأكاديمية</p>
+            <h4 id="testimonialName"></h4>
+            <span id="testimonialRole"></span>
+        </div>
+
+        <div class="avatar-strip">
+            <div class="avatar-item active" onclick="updateTestimonial(0)">
+                <img src="https://i.pravatar.cc/150?u=11" alt="Sara">
+            </div>
+            <div class="avatar-item" onclick="updateTestimonial(1)">
+                <img src="https://i.pravatar.cc/150?u=12" alt="Ahmed">
+            </div>
+            <div class="avatar-item" onclick="updateTestimonial(2)">
+                <img src="https://i.pravatar.cc/150?u=13" alt="Laila">
+            </div>
+            <div class="avatar-item" onclick="updateTestimonial(3)">
+                <img src="https://i.pravatar.cc/150?u=14" alt="Omar">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="newsletter">
+    <div class="newsletter-glass">
+        <h2>انضم إلى نشرتنا الإخبارية</h2>
+        <p>احصل على أحدث المقالات والدورات مباشرة في بريدك الإلكتروني</p>
+        <form class="newsletter-form" id="subscribeForm">
+            <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+            <button type="submit" class="btn btn-primary">اشترك الآن</button>
+        </form>
+        <div id="formMsg" style="margin-top: 10px; display: none;">تم الاشتراك بنجاح! 🎉</div>
+    </div>
+</section>
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">SKILLUP</div>
+            <p>نصنع مستقبلك التقني بخطوات واثقة.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="copyright">© 2026 جميع الحقوق محفوظة - SkillUp Academy</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

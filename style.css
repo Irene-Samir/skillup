@@ -1,0 +1,410 @@
+:root {
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --bg-dark: #020617;
+    --card-dark: rgba(30, 41, 59, 0.6);
+    --text-dark: #f1f5f9;
+    --bg-light: #ffffff;
+    --card-light: rgba(241, 245, 249, 0.8);
+    --text-light: #0f172a;
+    --transition: all 0.3s ease;
+}
+
+/* تبديل الألوان بناءً على الثيم */
+[data-theme="dark"] {
+    --bg: var(--bg-dark);
+    --card-bg: var(--card-dark);
+    --text: var(--text-dark);
+    --glow-opacity: 0.3;
+}
+
+[data-theme="light"] {
+    --bg: var(--bg-light);
+    --card-bg: var(--card-light);
+    --text: var(--text-light);
+    --glow-opacity: 0.1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.5s, color 0.5s;
+    overflow-x: hidden;
+}
+
+/* Background Effects */
+.glow-sphere {
+    position: fixed;
+    width: 45vw;
+    height: 45vw;
+    background: radial-gradient(circle, var(--primary), transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(100px);
+    opacity: var(--glow-opacity);
+}
+.glow-1 { top: -15%; right: -10%; }
+.glow-2 { bottom: -15%; left: -10%; }
+/* --- التنسيق الأساسي (للكمبيوتر) --- */
+nav {
+    display: flex;
+    justify-content: center; /* توسيط القائمة في المنتصف */
+    align-items: center;
+    padding: 1rem 8%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(2, 6, 23, 0.8);
+}
+
+.logo {
+    position: absolute; /* يخرج من توزيع العناصر ليبقى في طرف الشاشة */
+    right: 8%; /* يثبت اللوجو على اليمين */
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    /* لا نحتاج لـ margin هنا لأن justify-content في الـ nav كافية */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+/* إخفاء الأيقونة في الشاشة الكبيرة */
+.menu-icon {
+    display: none; 
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text);
+}
+
+/* --- تنسيقات الموبايل (أصغر من 768px) --- */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block; /* إظهار الأيقونة هنا */
+        order: 2; /* لجعلها على اليسار أو اليمين حسب الاتجاه */
+    }
+
+    .logo {
+        order: 1;
+    }
+nav {
+        /* هذا السطر هو الأهم: يضع اللوجو في طرف والأيقونة في الطرف الآخر */
+        justify-content: space-between !important; 
+        flex-direction: row-reverse; /* لأن الموقع RTL، هذا يضمن بقاء اللوجو يميناً والأيقونة يساراً */
+        padding: 1rem 5%;
+    }
+    .nav-links {
+        display: flex; /* نغيرها لـ flex لكن نضعها خارج الشاشة */
+        position: fixed;
+        top: 0;
+        right: -100%; /* مخفية جهة اليمين */
+        height: 100vh;
+        width: 70%; /* تأخذ مساحة من الشاشة */
+        background: rgba(2, 6, 23, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+
+    /* الكلاس الذي يضيفه الـ JavaScript عند الضغط */
+    .nav-links.active {
+        right: 0; /* تظهر القائمة */
+    }
+
+    .nav-links li {
+        margin: 1.5rem 0;
+    }
+
+    /* بقية التنسيقات (Grid و Hero) */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-glass-card h1 {
+        font-size: 1.8rem;
+    }
+}
+/* Hero Section */
+/* تنسيق قسم الهيرو بالكامل */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 10%;
+    /* إضافة الصورة كخلفية */
+    background: linear-gradient(rgba(2, 6, 23, 0.5), rgba(2, 6, 23, 0.5)), 
+                url('img/image.png'); /* تأكدي من أن اسم الملف صحيح */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* البطاقة الزجاجية (Glassmorphism) */
+.hero-glass-card {
+    background: rgba(255, 255, 255, 0.05); /* شفافية بيضاء خفيفة جداً */
+    backdrop-filter: blur(15px); /* تأثير التغبيش الزجاجي */
+    -webkit-backdrop-filter: blur(15px);
+    padding: 3rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15); /* حدود زجاجية خفيفة */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 800px;
+    animation: fadeInScale 1s ease-out;
+}
+
+/* تحسين شكل النصوص داخل الزجاج */
+.hero-glass-card h1 {
+    font-size: 3.5rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-glass-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+/* أنيميشن عند التحميل */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* تحسين الأزرار لتناسب التصميم الزجاجي */
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    backdrop-filter: blur(5px);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}
+
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+.highlight { color: var(--primary); text-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+.hero-content p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.8; max-width: 600px; }
+
+/* Buttons */
+.btn {
+    padding: 0.8rem 2rem; border-radius: 12px;
+    font-weight: 700; cursor: pointer; transition: var(--transition);
+    text-decoration: none; display: inline-block;
+}
+.btn-primary { background: var(--primary); color: white; border: none; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-3px); }
+.btn-outline { border: 2px solid var(--primary); color: var(--text); margin-right: 10px; }
+
+/* Cards Styling */
+section { padding: 80px 8%; }
+.section-title { text-align: center; margin-bottom: 3rem; font-size: 2.5rem; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+.card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+.icon-blue { color: var(--primary); margin-bottom: 1.5rem; }
+.course-card {
+    padding: 0; /* لإزالة الحواف حول الصورة */
+    overflow: hidden;
+}
+
+.course-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.course-body {
+    padding: 1.5rem;
+}
+
+.course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+.course-image img {
+    transition: transform 0.5s ease;
+}
+
+.course-card:hover .course-image img {
+    transform: scale(1.1); /* تكبير الصورة عند التحويم */
+}
+/* FAQ */
+.faq-container { max-width: 700px; margin: 0 auto; }
+.faq-item { background: var(--card-bg); margin-bottom: 1rem; border-radius: 12px; }
+.faq-question { padding: 1.2rem; cursor: pointer; display: flex; justify-content: space-between; font-weight: 700; }
+.faq-answer { padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: 0.3s; opacity: 0.8; }
+
+.testimonial-display {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* الصندوق الزجاجي للكلام */
+.testimonial-glass-box {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px); /* زيادة التغبيش ليعطي ملمس كريستالي */
+    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    border-radius: 30px;
+    margin-bottom: 3rem;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.5s ease;
+     box-shadow: 0 0 20px #3b82f6;
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+#testimonialText { font-size: 1.4rem; line-height: 1.6; margin-bottom: 1rem; }
+#testimonialName { color: var(--primary); font-size: 1.2rem; }
+#testimonialRole { font-size: 0.9rem; opacity: 0.6; }
+
+/* شريط الدوائر */
+.avatar-strip {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.avatar-item {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 3px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    filter: grayscale(100%); /* الصور غير النشطة تكون رمادية */
+    opacity: 0.5;
+}
+
+.avatar-item img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* الدائرة النشطة */
+.avatar-item.active {
+    border-color: var(--primary);
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+/* تنسيق النشرة الإخبارية (Glass Design) */
+#newsletter {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.newsletter-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4rem 2rem;
+    border-radius: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 2rem auto 0;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.newsletter-form input:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* للموبايل: ترتيب الفروم */
+@media (max-width: 600px) {
+    .newsletter-form { flex-direction: column; }
+}
+/* Footer */
+footer { padding: 50px 8%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+.social-icons { margin: 1.5rem 0; display: flex; justify-content: center; gap: 1.5rem; font-size: 1.5rem; }
+.social-icons a { color: var(--text); transition: 0.3s; }
+.social-icons a:hover { color: var(--primary); }
